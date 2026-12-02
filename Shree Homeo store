@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Ji Homeo Store - Gorakhpur</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F2F4F7;padding-bottom:90px}
+.topHeader{background:linear-gradient(135deg,#0B6E2F,#12A344);color:white;padding:22px 15px 25px;text-align:center;border-radius:0 0 22px 22px}
+.topHeader h1{font-size:29px;color:#FFD700}.topHeader p{font-size:13px;margin-top:8px}
+.yellowBadge{background:#FFD700;color:#000;display:inline-block;padding:8px 18px;border-radius:25px;font-weight:bold;font-size:13px;margin-top:14px}
+.searchBar{margin:14px 15px}.searchBar input{width:100%;padding:15px;border-radius:14px;border:2px solid #0B6E2F;font-size:16px;outline:none}
+.companies{display:flex;gap:10px;overflow-x:auto;padding:2px 15px 12px}.companies button{white-space:nowrap;padding:11px 20px;border-radius:25px;border:1px solid #ddd;background:white;font-weight:bold}
+.companies button.active{background:#0D7A3E;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:white;border-radius:16px;padding:12px;box-shadow:0 2px 8px #eee}
+.tag{font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold}.tag.sbl{background:#E3F2FD;color:#1565C0}.tag.rec{background:#FCE4EC;color:#C62828}.tag.sch{background:#E8F5E9;color:#2E7D32}
+.card h3{font-size:14px;margin:8px 0 3px}.card p{font-size:12px;color:#777}
+.price{color:#0D7A3E;font-weight:bold;margin:6px 0}.price s{color:#999;font-size:12px;font-weight:normal}
+.off{background:#FFEBEE;color:#D32F2F;font-size:11px;padding:2px 6px;border-radius:10px}
+.addBtn{background:#0D7A3E;color:white;border:none;width:100%;padding:10px;border-radius:10px;font-weight:bold}
+.waBtn{background:white;color:#25D366;border:1px solid #25D366;width:100%;padding:9px;border-radius:10px;font-weight:bold;margin-top:6px}
+.allBox{background:#0D7A3E;color:white;margin:15px;padding:20px;border-radius:18px;text-align:center}.allBox input{width:100%;padding:13px;border-radius:10px;border:none;margin:7px 0}
+.bigBtn{width:100%;background:#FFD700;border:none;padding:14px;border-radius:12px;font-weight:bold;font-size:16px}
+.callBox{text-align:center;padding:15px}.callBtn{background:#0D7A3E;color:white;padding:16px 30px;border-radius:25px;font-weight:bold;display:inline-block;text-decoration:none;font-size:17px}
+.waBigBtn{background:#25D366;color:white;padding:14px 25px;border-radius:25px;font-weight:bold;display:inline-block;margin-top:12px;border:none;cursor:pointer;font-size:16px}
+.cartBar{position:fixed;bottom:0;left:0;right:0;background:#0D7A3E;color:white;padding:14px 15px;display:none;justify-content:space-between;z-index:99}.cartBar button{background:#FFD700;border:none;padding:10px 16px;border-radius:20px;font-weight:bold}
+.popup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);display:none;justify-content:center;align-items:flex-end;z-index:100}.popupBox{background:white;width:100%;border-radius:25px 25px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.review{background:white;margin:0 15px 12px;padding:15px;border-radius:18px;border-left:5px solid #FF9800}
+.deliveryBox{background:#FFF3CD;color:#856404;padding:12px;margin:0 15px 12px;border-radius:12px;text-align:center;font-weight:bold}
+.trackBox{background:white;margin:14px 15px;padding:16px;border-radius:18px;box-shadow:0 2px 8px #eee;border:2px solid #0D7A3E}
+.trackBox input{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;margin:8px 0;text-transform:uppercase;font-weight:bold;text-align:center;font-size:16px}
+.trackBtn{width:100%;background:#0D7A3E;color:white;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:15px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #eee}.step b{font-size:14px}
+.done{color:#0D7A3E}.pending{color:#bbb}
+.linkBox{background:#E8F5E9;border:1px dashed #0D7A3E;padding:12px;border-radius:12px;margin-top:12px;word-break:break-all;font-size:13px;display:none;text-align:center}
+.regCard{background:white;margin:14px 15px;padding:16px;border-radius:18px;box-shadow:0 2px 8px #eee;border:2px solid #FF9800}
+.regOrder{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+.regBtn{padding:8px 12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px 2px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="mainShop">
+<div class="topHeader"><h1>🌿 Shree Ji Homeo Store</h1><p>📍 Gorakhpur, Uttar Pradesh | ⏰ Delivery: 11 AM - 4 PM</p><div class="yellowBadge">✅ HOMEOPATHIC • HOME DELIVERY ✅</div></div>
+<div class="deliveryBox">🚚 Home Delivery - Sirf 11 AM se 4 PM Tak<br><span style="font-size:12px;font-weight:normal">4 PM ke baad order agle din 11 baje deliver hoga</span></div>
+<div class="trackBox">
+<h3 style="text-align:center">📦 Apna Order Track Karo</h3>
+<p style="text-align:center;font-size:13px;color:#777">Order ID daalo - jaise SJ101</p>
+<input id="trackId" placeholder="Order ID - SJ101">
+<button class="trackBtn" onclick="trackOrder()">🔍 TRACK KARO</button>
+<div id="trackResult" style="margin-top:12px"></div>
+<div id="linkBox" class="linkBox"></div>
+<p style="text-align:center;font-size:12px;margin-top:8px"><a href="#" onclick="adminStatus();return false;" style="color:#999">Dukaan Wala - Status Badlo</a> | <a href="#" onclick="openRegister();return false;" style="color:#E65100;font-weight:bold">📒 Register Dekho</a></p>
+</div>
+<div class="searchBar"><input id="s" onkeyup="searchDawai()" placeholder="🔍 Dawai khojo..."></div>
+<div class="companies"><button class="active" onclick="filterComp('all',this)">🌿 Sabhi</button><button onclick="filterComp('sbl',this)">💙 SBL</button><button onclick="filterComp('reckeweg',this)">❤️ Reckeweg</button><button onclick="filterComp('schwabe',this)">💚 Schwabe</button></div>
+<div style="padding:5px 15px;font-weight:bold">🔥 Verified Price - MRP Pe 10% OFF - Online Check Kiya Hua</div>
+<div class="grid" id="list"></div>
+<div class="allBox"><h2>🎯 Homeopathy Ki Koi Bhi Dawai Chahiye?</h2><p style="font-size:14px;line-height:1.5">Homeopathy ki <b>kisi bhi company</b> ki <b>koi bhi Patent, Dilution, Mother Tincture, Bio-Chemic, Drops, Tonic, Cream</b> - Sabhi Dawaye Yaha Milengi!<br>Bas naam likho, hum rate ke saath jawab denge - MRP pe 10% OFF!</p><input id="myDawai" placeholder="Ex - SBL 40, Belladonna 200, Berberis Aqui Q..."><input id="myNaam" placeholder="Apna Naam"><input id="myAddress" placeholder="Apna Address - Gorakhpur"><button class="bigBtn" onclick="customOrder()">📲 WhatsApp Par Bheje Aur Humse Baat Kare - 10% OFF Milega</button><p style="font-size:12px;margin-top:8px"><button onclick="parchiBhejo()" style="background:none;border:none;color:#FFD700;font-weight:bold;cursor:pointer;font-size:14px">Parchi ki Photo Bhejo 📸</button></p></div>
+<div style="padding:15px;font-weight:bold;font-size:18px">❤️ Log Kya Kehte Hai</div>
+<div class="review"><b>⭐⭐⭐⭐⭐ Ramesh - Gorakhpur</b><br><br>"R-5 liya tha, MRP ₹325 tha, bhaiya ne ₹293 me de diya! 10% bach gaya!"<br><br><span style="color:green;font-size:13px">✅ Verified Customer</span></div>
+<div class="review"><b>⭐⭐⭐⭐⭐ Pooja - Gorakhpur</b><br><br>"Topi Thuja ₹86 me mili, online se sasti! 1 ghante me ghar aa gaya."</div>
+<div class="callBox">
+<a href="#" id="callLink" class="callBtn">📞 CALL KARO - <span id="dispNum">...</span></a><br>
+<button onclick="whatsappKaro()" class="waBigBtn">💬 WhatsApp Pe Baat Karo</button>
+<br><br>
+<p style="font-size:13px;color:#666">Call na lage to number dabake copy karo:<br><b style="font-size:19px;color:#000" onclick="copyNumber()"><span id="dispNum2">...</span> 📋 (Dabake Copy Karo)</b></p>
+<p style="font-size:12px;color:#888;margin-top:10px">⏰ Delivery Time: 11 AM - 4 PM | 4 PM ke baad order agle din</p>
+</div>
+</div>
+<div id="registerPage" style="display:none">
+<div class="topHeader"><h1>📒 Order Register</h1><p>Saare Order Ek Jagah</p></div>
+<div class="regCard" id="regLogin">
+<h3 style="text-align:center">🔒 Dukaan Wala Password Daalo</h3>
+<input id="regPass" type="password" placeholder="Password" style="width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;margin:10px 0;text-align:center;font-size:16px">
+<button class="trackBtn" onclick="checkRegPass()">Register Kholo</button>
+<button onclick="closeRegister()" style="width:100%;background:#eee;border:none;padding:12px;border-radius:10px;margin-top:8px;font-weight:bold">Wapas Dukaan Pe Jao</button>
+</div>
+<div class="regCard" id="regListBox" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>📒 Register</h3><button onclick="closeRegister()" style="background:#eee;border:none;padding:8px 12px;border-radius:8px;font-weight:bold">✕ Band</button></div>
+<p id="regSummary" style="font-size:13px;color:#555;margin:8px 0"></p>
+<button class="trackBtn" onclick="renderRegister()" style="margin-bottom:10px">🔄 Refresh Karo</button>
+<div id="regList"></div>
+<button onclick="clearDelivered()" style="width:100%;background:#e53935;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px">Pahuche Hue Order Saaf Karo</button>
+</div>
+</div>
+<div class="cartBar" id="cartBar"><span id="cartText">Cart</span><button onclick="openCart()">Cart Dekho →</button></div>
+<div class="popup" id="popup"><div class="popupBox"><h2 style="text-align:center">🛒 Aapka Cart</h2><div id="cartItems" style="margin:15px 0"></div><input id="custName" placeholder="Apna Naam" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:8px"><input id="custAdd" placeholder="Address Gorakhpur" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:12px"><h3 id="totalText">Total: ₹0</h3><button class="bigBtn" onclick="checkout()" style="background:#25D366;color:white">✅ WhatsApp Pe Order Bhejo</button><button onclick="closeCart()" style="width:100%;background:#eee;border:none;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold">Band Karo</button></div></div>
+<script>
+let _w=atob("OTE2Mzg4NTI3ODY0");
+let _n=atob("NjM4ODUyNzg2NA==");
+let _p=String.fromCharCode(56,53,48,50);
+document.getElementById('callLink').href="tel:+"+_w;
+document.getElementById('dispNum').innerText=_n;
+document.getElementById('dispNum2').innerText=_n;
+function whatsappKaro(){ window.open("https://wa.me/"+_w+"?text="+encodeURIComponent("Namaste Shree Ji Homeo Store, mujhe dawai chahiye"),"_blank"); }
+function parchiBhejo(){ window.open("https://wa.me/"+_w+"?text="+encodeURIComponent("Parchi bhejni hai"),"_blank"); }
+function copyNumber(){ navigator.clipboard.writeText(_n); alert("Number copy ho gaya - "+_n+" ✅ Ab dialer me paste karke call karo"); }
+let products=[
+["sbl","SBL","Drops No.1 Hair Care","30ml • Baal",195,"sbl drops no 1 hair"],
+["sbl","SBL","Drops No.2","30ml • Mahina",195,"sbl drops no 2"],
+["sbl","SBL","Drops No.3 UTI","30ml • UTI",195,"sbl drops no 3 uti"],
+["sbl","SBL","Drops No.4","30ml • BP",183,"sbl drops no 4"],
+["sbl","SBL","Drops No.5 Cervical","30ml • Cervical",195,"sbl drops no 5 cervical"],
+["sbl","SBL","Alfalfa Tonic with Ginseng","115ml • Takat",131,"alfalfa ginseng"],
+["sbl","SBL","Liv-T Tonic","180ml • Liver",185,"liv t"],
+["sbl","SBL","Stobal Cough Syrup","115ml • Khansi",115,"stobal cough"],
+["sbl","SBL","Bio-Combination 1","25g • Khoon",120,"bio 1"],
+["sbl","SBL","Bio-Combination 3","25g • Pet Dard",120,"bio 3"],
+["sbl","SBL","Bio-Combination 6","25g • Khansi",120,"bio 6"],
+["sbl","SBL","Bio-Combination 11","25g • Bukhar",120,"bio 11"],
+["sbl","SBL","Bio-Combination 19","25g • Jod Dard",120,"bio 19"],
+["sbl","SBL","Bio-Combination 25","25g • Gas",120,"bio 25"],
+["sbl","SBL","Arnica Montana 30C","30ml • Chot",120,"arnica montana"],
+["sbl","SBL","Sulphur 30C","30ml • Skin",115,"sulphur"],
+["sbl","SBL","Belladonna 30C","30ml • Bukhar",115,"belladonna"],
+["sbl","SBL","Nux Vomica 30C","30ml • Gas",110,"nux vomica"],
+["sbl","SBL","Rhus Tox 200C","30ml • Jod Dard",135,"rhus tox"],
+["sbl","SBL","Arsenic Album 30C","30ml • Immunity",115,"arsenic album"],
+["sbl","SBL","Calendula Cream","25g • Ghav",80,"calendula cream"],
+["sbl","SBL","Thuja Ointment","25g • Masse",85,"thuja ointment"],
+["sbl","SBL","Silk N Stay Calendula Soap","75g • Skin",53,"silk n stay soap"],
+["sbl","SBL","Arnica Hair Oil","100ml • Baal",89,"arnica hair oil"],
+["sbl","SBL","Five Phos A+ Tonic","115ml • Takat",131,"five phos"],
+["reckeweg","RECKEWEG","R-5 Gastreu - Pet","22ml • Pet",325,"r5 gastreu"],
+["reckeweg","RECKEWEG","R-6 Gripfektan - Flu","22ml • Flu",325,"r6 gripfektan"],
+["reckeweg","RECKEWEG","R-11 Lumbagin - Jod","22ml • Jod",325,"r11 lumbagin"],
+["reckeweg","RECKEWEG","R-16 Cimisan - Migraine","22ml • Migraine",325,"r16 cimisan"],
+["reckeweg","RECKEWEG","R-27 Renocalcin - Kidney","22ml • Kidney",325,"r27 renocalcin"],
+["reckeweg","RECKEWEG","R-49 Sinus Drops","22ml • Sinus",325,"r49 sinus"],
+["reckeweg","RECKEWEG","R-41 Fortivirone - Takat","22ml • Takat",325,"r41 fortivirone"],
+["reckeweg","RECKEWEG","R-19 Euglandin-M","22ml • Gland",325,"r19"],
+["reckeweg","RECKEWEG","R-1 Anginacid - Sujan","22ml • Sujan",325,"r1 anginacid"],
+["reckeweg","RECKEWEG","R-73 Spondarthrin - Jod","22ml • Jod",325,"r73 spondarthrin"],
+["reckeweg","RECKEWEG","R-31 Anemia Drops","22ml • Anemia",325,"r31 anemia"],
+["reckeweg","RECKEWEG","R-14 Quieta - Neend","22ml • Neend",325,"r14 quieta"],
+["reckeweg","RECKEWEG","R-2 Aurin - Dil","22ml • Dil",325,"r2 aurin"],
+["reckeweg","RECKEWEG","R-4 Enterocolin - Dast","22ml • Dast",325,"r4 enterocolin"],
+["reckeweg","RECKEWEG","R-7 Hepagalen - Liver","22ml • Liver",325,"r7 hepagalen"],
+["reckeweg","RECKEWEG","R-8 Jutussin Syrup - Khansi","150ml • Khansi",600,"r8 jutussin syrup"],
+["reckeweg","RECKEWEG","R-10 Klimakteran","22ml • Mahila",325,"r10 klimakteran"],
+["reckeweg","RECKEWEG","R-13 Prohaemorrin - Bawaseer","22ml • Bawaseer",325,"r13 prohaemorrin"],
+["reckeweg","RECKEWEG","R-18 Cystophylin - Peshaab","22ml • Peshaab",325,"r18 cystophylin"],
+["reckeweg","RECKEWEG","R-20 Euglandin-F","22ml • Mahila",325,"r20"],
+["reckeweg","RECKEWEG","R-25 Prostatan","22ml • Prostate",325,"r25 prostatan"],
+["reckeweg","RECKEWEG","R-37 Colic Drops","22ml • Colic",325,"r37 colic"],
+["reckeweg","RECKEWEG","R-42 Haemovenin - Nas","22ml • Nas",325,"r42 haemovenin"],
+["reckeweg","RECKEWEG","R-57 Pain Drops","22ml • Dard",325,"r57 pain"],
+["reckeweg","RECKEWEG","R-71 Sciatica Drops","22ml • Sciatica",325,"r71 sciatica"],
+["schwabe","SCHWABE","Alpha-Coff Syrup","100ml • Khansi",140,"alpha coff"],
+["schwabe","SCHWABE","Alpha-HA Drops","30ml • Baal",145,"alpha ha"],
+["schwabe","SCHWABE","Alpha-Liv Tonic","100ml • Liver",135,"alpha liv"],
+["schwabe","SCHWABE","Alpha-MP Drops","30ml • Mind",145,"alpha mp"],
+["schwabe","SCHWABE","Alpha-NC Drops","30ml • Nas",175,"alpha nc"],
+["schwabe","SCHWABE","Alpha-WD Drops","30ml • Mahila",145,"alpha wd"],
+["schwabe","SCHWABE","Alpha-CF Tablet","20g • Sardi",230,"alpha cf tablet"],
+["schwabe","SCHWABE","Alpha-DP Tablet","20g • Dard",230,"alpha dp tablet"],
+["schwabe","SCHWABE","Alpha-MS Tablet","20g • Migraine",230,"alpha ms tablet"],
+["schwabe","SCHWABE","Alpha-SH Tablet","20g • Sar",210,"alpha sh tablet"],
+["schwabe","SCHWABE","Alpha-Beta Tablet","20g • Sugar",230,"alpha beta tablet"],
+["schwabe","SCHWABE","Alpha-Digest Tablet","20g • Gas",230,"alpha digest tablet"],
+["schwabe","SCHWABE","Alfalfa Tonic Sugar Free","100ml • Takat",155,"alfalfa sugar free"],
+["schwabe","SCHWABE","Alpha-Liv Sugar Free","100ml • Liver",144,"alpha liv sugar free"],
+["schwabe","SCHWABE","Essentia Aurea Drops","30ml • Dil",235,"essentia aurea"],
+["schwabe","SCHWABE","Topi Thuja Cream","25g • Masse",95,"topi thuja"],
+["schwabe","SCHWABE","Topi Berberis Cream","25g • Daag",95,"topi berberis"],
+["schwabe","SCHWABE","Topi Arnica Cream","25g • Dard",95,"topi arnica"],
+["schwabe","SCHWABE","Topi Calendula Cream","25g • Skin",95,"topi calendula"],
+["schwabe","SCHWABE","Berberis Aqui Q","30ml • Skin",135,"berberis aqui"],
+["schwabe","SCHWABE","Calendula Ointment","25g • Ghav",95,"calendula ointment"],
+["schwabe","SCHWABE","Arnica Hair Oil","100ml • Baal",135,"arnica hair oil"],
+["schwabe","SCHWABE","Five Phos 6X Tablet","20g • Takat",110,"five phos 6x"],
+["schwabe","SCHWABE","Alpha-Tonic","100ml • Takat",155,"alpha tonic"],
+["schwabe","SCHWABE","Alpha-Worm Tablet","20g • Kide",210,"alpha worm tablet"],
+];
+let list=document.getElementById('list');
+products.forEach(p=>{
+let mrp=p[4], rate=Math.round(mrp*0.9);
+let cls=p[0]=='sbl'?'sbl':p[0]=='reckeweg'?'rec':'sch';
+list.innerHTML+=`<div class="card" data-comp="${p[0]}" data-name="${p[5]}"><span class="tag ${cls}">${p[1]}</span><h3>${p[2]}</h3><p>${p[3]}</p><div class="price">₹${rate} <s>₹${mrp}</s> <span class="off">10% OFF</span></div><button class="addBtn" onclick="addToCart('${p[2]}',${rate})">+ ADD</button><button class="waBtn" onclick="orderSingle('${p[2]}',${rate})">WhatsApp</button></div>`;
+});
+let cart=[];
+function filterComp(c,btn){document.querySelectorAll('.companies button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(card=>{card.style.display=(c=='all'||card.getAttribute('data-comp')==c)?'block':'none';});}
+function addToCart(n,p){let f=cart.find(i=>i.name==n);if(f)f.qty++;else cart.push({name:n,price:p,qty:1});updateCart();alert(n+" add ho gaya ✅");}
+function updateCart(){let c=cart.reduce((a,b)=>a+b.qty,0);let t=cart.reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('cartText').innerText="🛒 "+c+" Dawai | ₹"+t;document.getElementById('cartBar').style.display=c>0?'flex':'none';let h="";cart.forEach((it,i)=>{h+=`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><div><b>${it.name}</b><br>₹${it.price} x ${it.qty}</div><div><button onclick="changeQty(${i},-1)">-</button> ${it.qty} <button onclick="changeQty(${i},1)">+</button></div></div>`});document.getElementById('cartItems').innerHTML=h||"Cart khali hai";document.getElementById('totalText').innerText="Total: ₹"+t;}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();}
+function openCart(){updateCart();document.getElementById('popup').style.display='flex';}
+function closeCart(){document.getElementById('popup').style.display='none';}
+function getOrders(){try{return JSON.parse(localStorage.getItem('sj_orders')||'{}')}catch(e){return {}}}
+function saveOrders(o){localStorage.setItem('sj_orders',JSON.stringify(o))}
+function makeOrderId(){let n=parseInt(localStorage.getItem('sj_last')||'100');n++;localStorage.setItem('sj_last',n);return 'SJ'+n}
+function checkout(){
+if(cart.length==0){alert("Pehle kuch add karo");return;}
+let n=document.getElementById('custName').value||"Customer";
+let a=document.getElementById('custAdd').value||"Gorakhpur";
+let id=makeOrderId();
+let l=cart.map(i=>i.name+" ("+i.qty+" x ₹"+i.price+")").join("\n");
+let t=cart.reduce((a,b)=>a+b.price*b.qty,0);
+let o=getOrders();o[id]={name:n,address:a,total:t,items:l,status:0,time:new Date().toLocaleString()};saveOrders(o);
+alert("Aapka Order ID: "+id+" ✅");
+window.open("https://wa.me/"+_w+"?text="+encodeURIComponent("Order ID: "+id+"\nOrder (10% OFF on MRP):\n"+l+"\nTotal: ₹"+t+"\nNaam: "+n+"\nAddress: "+a+"\nDelivery: 11 AM - 4 PM"),"_blank");
+cart=[];updateCart();closeCart();
+}
+function trackOrder(){
+let id=document.getElementById('trackId').value.trim().toUpperCase();
+if(!id){alert("Order ID daalo - jaise SJ101");return;}
+let o=getOrders()[id];
+let box=document.getElementById('trackResult');
+if(!o){box.innerHTML=`<div style="background:#FFF3E0;padding:12px;border-radius:10px;text-align:center"><b>❌ ${id} nahi mila</b><br><span style="font-size:13px">Is phone me order nahi hua hoga. WhatsApp pe pucho.</span></div>`;return;}
+let steps=["Order Mila ✅","Pack Ho Raha 📦","Nikal Gaya 🛵 - 11 AM to 4 PM","Pahunch Gaya ✅"];
+let h=`<div style="background:#E8F5E9;padding:12px;border-radius:10px"><b>Order ${id} - ₹${o.total}</b><br><span style="font-size:12px;color:#555">${o.time} | ${o.name}</span><br><br>`;
+steps.forEach((s,i)=>{let cls=i<=o.status?'done':'pending';let icon=i<=o.status?'✅':'○';h+=`<div class="step ${cls}"><b>${icon} ${s}</b></div>`});
+h+=`</div>`;box.innerHTML=h;
+}
+function getBaseLink(){
+let p=window.location.pathname.replace("index.html","").replace("index.htm","");
+if(!p.endsWith("/")) p+="/";
+return window.location.origin+p;
+}
+window.addEventListener('load', function(){
+let params = new URLSearchParams(window.location.search);
+let oId = params.get('order');
+let oStatus = params.get('status');
+if(oId && oStatus!==null){
+oId=oId.toUpperCase(); oStatus=parseInt(oStatus);
+let o=getOrders();
+if(!o[oId]){
+o[oId]={name:"Customer",address:"Gorakhpur",total:"",items:"",status:oStatus,time:new Date().toLocaleString()};
+}else{
+o[oId].status=oStatus;
+}
+saveOrders(o);
+document.getElementById('trackId').value=oId;
+setTimeout(function(){ trackOrder(); alert("✅ Order "+oId+" update ho gaya!"); }, 300);
+}
+if(params.get('admin')!==null){ openRegister(); }
+});
+function adminStatus(){
+let pass=prompt("Dukaan Wala Password daalo");
+if(pass!=_p){alert("Galat Password ❌");return;}
+let id=prompt("Order ID daalo - jaise SJ101");if(!id)return;id=id.trim().toUpperCase();
+let o=getOrders();if(!o[id]){alert("Ye ID nahi mila - Pehle is phone me wo order hona chahiye");return;}
+let s=prompt("Status kya kare?\n0 = Order Mila\n1 = Pack Ho Raha\n2 = Nikal Gaya\n3 = Pahunch Gaya\nAbhi status: "+o[id].status);
+if(s==null)return;s=parseInt(s);
+if(!(s>=0&&s<=3)){alert("0 se 3 ke beech daalo");return;}
+o[id].status=s;saveOrders(o);
+let link=getBaseLink()+"?order="+id+"&status="+s;
+let steps=["Order Mila ✅","Pack Ho Raha 📦","Nikal Gaya 🛵","Pahunch Gaya ✅"];
+let box=document.getElementById('linkBox');
+box.style.display="block";
+box.innerHTML="<b>✅ Link Ban Gaya! Customer ko bhejo:</b><br><br>"+link+"<br><br><button onclick=\"copyLink('"+link+"')\" style='background:#0D7A3E;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:bold'>📋 COPY KARO</button> <button onclick=\"sendLinkWA('"+link+"','"+id+"',"+s+")\" style='background:#25D366;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:bold'>📱 WHATSAPP PE BHEJO</button><br><br><small>"+steps[s]+"</small>";
+alert("Link ban gaya! Neeche se Copy karke customer ko bhej do ✅");
+}
+function copyLink(link){navigator.clipboard.writeText(link);alert("Link Copy ho gaya ✅");}
+function sendLinkWA(link,id,s){
+let steps=["Order Mila ✅","Pack Ho Raha 📦","Nikal Gaya 🛵 - 11 AM to 4 PM","Pahunch Gaya ✅"];
+let text="Namaste! Shree Ji Homeo Store se.\n\nAapka Order "+id+" - "+steps[s]+"\n\nTrack karne ke liye Link pe click karo:\n"+link;
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+function orderSingle(n,p){window.open("https://wa.me/"+_w+"?text="+encodeURIComponent("Mujhe chahiye: "+n+" - Rs "+p+" (10% OFF on MRP)"),"_blank");}
+function customOrder(){let d=document.getElementById('myDawai').value;let n=document.getElementById('myNaam').value;let a=document.getElementById('myAddress').value;if(d==""){alert("Dawai likho!");return;}window.open("https://wa.me/"+_w+"?text="+encodeURIComponent("Mujhe chahiye:\nDawai: "+d+"\nNaam: "+n+"\nAddress: "+a+"\nMRP pe 10% OFF milega?"),"_blank");}
+function searchDawai(){let v=document.getElementById('s').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.getAttribute('data-name').includes(v)?'block':'none';});}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key=='F12'||(e.ctrlKey&&e.key=='u'))e.preventDefault()});
+function openRegister(){
+  document.getElementById('mainShop').style.display='none';
+  document.getElementById('registerPage').style.display='block';
+  document.getElementById('cartBar').style.display='none';
+  window.scrollTo(0,0);
+}
+function closeRegister(){
+  document.getElementById('registerPage').style.display='none';
+  document.getElementById('mainShop').style.display='block';
+}
+function checkRegPass(){
+  if(document.getElementById('regPass').value!=_p){ alert("Galat Password ❌"); return; }
+  document.getElementById('regLogin').style.display='none';
+  document.getElementById('regListBox').style.display='block';
+  renderRegister();
+}
+function renderRegister(){
+  let o=getOrders();
+  let ids=Object.keys(o).sort().reverse();
+  let total=ids.length;
+  let pending=ids.filter(id=>o[id].status<3).length;
+  let delivered=total-pending;
+  document.getElementById('regSummary').innerHTML="Total: <b>"+total+"</b> | ⏳ Pending: <b>"+pending+"</b> | ✅ Pahuche: <b>"+delivered+"</b>";
+  let steps=["Order Mila ✅","Pack Ho Raha 📦","Nikal Gaya 🛵","Pahunch Gaya ✅"];
+  let h="";
+  if(ids.length==0) h="<p style='text-align:center;padding:15px'>Abhi koi order nahi hai.</p>";
+  ids.forEach(id=>{
+    let it=o[id];
+    let st=it.status||0;
+    h+=`<div class="regOrder"><b>${id} - ₹${it.total} - ${steps[st]}</b><br><span style="font-size:13px;color:#555">${it.name} | ${it.address}<br>${it.items||""}<br>${it.time||""}</span><br>
+    <button class="regBtn" style="background:#0D7A3E;color:white" onclick="regSetStatus('${id}')">🔄 Status Badlo</button>
+    <button class="regBtn" style="background:#25D366;color:white" onclick="regSendLink('${id}')">📱 Link Bhejo</button>
+    <button class="regBtn" style="background:#e53935;color:white" onclick="regDelete('${id}')">🗑️ Delete</button></div>`;
+  });
+  document.getElementById('regList').innerHTML=h;
+}
+function regSetStatus(id){
+  let o=getOrders();
+  let s=prompt("Order "+id+" ka status kya kare?\n0 = Order Mila\n1 = Pack Ho Raha\n2 = Nikal Gaya\n3 = Pahunch Gaya\nAbhi: "+o[id].status);
+  if(s==null) return; s=parseInt(s);
+  if(!(s>=0&&s<=3)){ alert("0 se 3 ke beech daalo"); return; }
+  o[id].status=s; saveOrders(o); renderRegister();
+  let link=getBaseLink()+"?order="+id+"&status="+s;
+  if(confirm("Link ban gaya! Customer ko WhatsApp pe bheju?")){ sendLinkWA(link,id,s); }
+}
+function regSendLink(id){
+  let o=getOrders(); let s=o[id].status||0;
+  let link=getBaseLink()+"?order="+id+"&status="+s;
+  sendLinkWA(link,id,s);
+}
+function regDelete(id){
+  if(!confirm(id+" delete kar du?")) return;
+  let o=getOrders(); delete o[id]; saveOrders(o); renderRegister();
+}
+function clearDelivered(){
+  if(!confirm("Saare pahuche hue order saaf kar du?")) return;
+  let o=getOrders(); Object.keys(o).forEach(k=>{ if(o[k].status==3) delete o[k]; });
+  saveOrders(o); renderRegister();
+}
+</script>
+</body>
+</html>
